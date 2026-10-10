@@ -25,3 +25,8 @@ npm-debug.log*
 .DS_Store
 .vscode/
 .idea/
+
+# SQLite runtime files
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
