@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import './App.css';
+import CommercialReport from './CommercialReport';
 
 const TABS = [
   { id: 'dashboard', label: 'Dashboard' },
   { id: 'model', label: 'Model Setup' },
   { id: 'runs', label: 'Simulation Runs' },
-  { id: 'daily', label: 'Daily Reports' }
+  { id: 'daily', label: 'Daily Reports' },
+  { id: 'commercial', label: 'Commercial Report' }
 ];
 
 const money = (cents) =>
@@ -1003,6 +1005,10 @@ export default function App() {
                   onSubmit={handleSubmit}
                   busy={busy}
                 />
+              )}
+
+              {tab === 'commercial' && (
+                <CommercialReport runId={selectedRunId} />
               )}
 
               {tab === 'daily' && (
