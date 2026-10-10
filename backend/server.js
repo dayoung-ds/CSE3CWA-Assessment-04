@@ -3,6 +3,7 @@ const cors = require('cors');
 const { db } = require('./db');
 const simulationRoutes = require('./routes/simulation');
 const commercialRoutes = require('./routes/commercial');
+const assuranceRoutes = require('./routes/assurance');
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -29,6 +30,7 @@ app.get('/api/health', (req, res) => {
 
 app.use('/api', simulationRoutes);
 app.use('/api', commercialRoutes);
+app.use('/api', assuranceRoutes);
 
 app.use((error, req, res, next) => {
   console.error('Unhandled API error:', error);

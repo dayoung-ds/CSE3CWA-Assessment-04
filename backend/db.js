@@ -293,3 +293,37 @@ module.exports = {
   db,
   databasePath
 };
+
+
+// Performance indexes for simulation and assurance.
+
+// CREATE INDEX IF NOT EXISTS is safe for existing databases.
+db.exec(`
+  CREATE INDEX IF NOT EXISTS idx_inventory_batches_product_stock
+    ON inventory_batches(product_id, remaining_quantity);
+
+  CREATE INDEX IF NOT EXISTS idx_transaction_items_product
+    ON transaction_items(product_id, transaction_id);
+
+  CREATE INDEX IF NOT EXISTS idx_transactions_run_day
+    ON transactions(run_id, day_number);
+
+  CREATE INDEX IF NOT EXISTS idx_inventory_movements_run_day
+    ON inventory_movements(run_id, day_number);
+
+  CREATE INDEX IF NOT EXISTS idx_daily_inventory_run_day
+    ON daily_inventory(run_id, day_number);
+
+  CREATE INDEX IF NOT EXISTS idx_cash_movements_run_day
+    ON cash_movements(run_id, day_number);
+
+  CREATE INDEX IF NOT EXISTS idx_customer_visits_run_day
+    ON customer_visits(run_id, day_number);
+`);
+
+
+// Additional index for transaction-level assurance reconciliation.
+db.exec(`
+  CREATE INDEX IF NOT EXISTS idx_transaction_items_transaction_id
+    ON transaction_items(transaction_id);
+`);
